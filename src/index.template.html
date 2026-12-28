@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2eee2">
+  <meta name="description" content="PULSEPROOF 脉证：把 UART / SPI 的数字波形、解码与可复现断言放在同一张证据台上。离线、零依赖的数字协议验收实验台。">
+  <title>PULSEPROOF 脉证 · 把每一拍，验到明白。</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231c43e8'/%3E%3Cpath d='M12 36h11V22h17v14h12' fill='none' stroke='%23ffd44f' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>/*__STYLES__*/</style>
+</head>
+<body>
+  <a class="skip-link" href="#bench">跳到实验台</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="PULSEPROOF 脉证 · 回到顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42"><path d="M7 24h7v-9h11v9h10"/></svg>
+        </span>
+        <span class="brand-word"><strong>PULSEPROOF</strong><small>脉证 · 信号验收台</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#bench">实验台</a>
+        <a href="#assert">验收台</a>
+        <a href="#fusion">融合图谱</a>
+      </nav>
+      <div class="header-meta">
+        <span class="offline-pill"><i></i>OFFLINE · 0 请求</span>
+        <a class="repo-link" href="https://github.com/passlife02/pulseproof" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>DIGITAL SIGNALS, HELD TO ACCOUNT.</p>
+          <h1 id="heroTitle">
+            <span class="hero-line">把每一拍，</span>
+            <span class="hero-line hero-line-accent"><span class="marker">验到明白。</span></span>
+          </h1>
+          <p class="hero-lead">从一条激励，到一张波形，再到一组可复现的断言。PULSEPROOF 把数字协议的<strong>信号、时序与验收</strong>放进同一张证据台——不只让你看见电平，还告诉你它为什么值得相信。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#bench"><span>开始验收</span><span class="btn-icon" aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#fusion"><span class="tiny-play" aria-hidden="true">▶</span>设计从哪来</a>
+          </div>
+          <ul class="hero-tags" aria-label="项目特征">
+            <li>UART + SPI</li>
+            <li>真实引擎往返</li>
+            <li>单页离线 · 零依赖</li>
+          </ul>
+        </div>
+
+        <figure class="evidence-board" role="img" aria-label="示意图：一段 UART 帧波形，数据区被高亮，采样游标停在 D3，右下角盖有 VERIFIED 印章。">
+          <div class="board-head"><span>EXHIBIT A · UART FRAME</span><span class="board-ref"><i></i>EVIDENCE 001</span></div>
+          <div class="art-wrap">
+            <svg class="hero-svg" viewBox="0 0 620 334" role="presentation" aria-hidden="true">
+              <defs>
+                <pattern id="artGrid" width="31" height="31" patternUnits="userSpaceOnUse">
+                  <path d="M31 0H0V31" fill="none" stroke="#8fb0c2" stroke-opacity=".12" stroke-width="1"/>
+                </pattern>
+                <pattern id="artFine" width="7.75" height="7.75" patternUnits="userSpaceOnUse">
+                  <path d="M7.75 0H0V7.75" fill="none" stroke="#8fb0c2" stroke-opacity=".045" stroke-width="1"/>
+                </pattern>
+                <linearGradient id="artWarm" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2a5b73" stop-opacity=".30"/>
+                  <stop offset=".55" stop-color="#142434" stop-opacity=".1"/>
+                  <stop offset="1" stop-color="#ff8b62" stop-opacity=".14"/>
+                </linearGradient>
+                <filter id="artGlow" x="-20%" y="-80%" width="140%" height="260%">
+                  <feGaussianBlur stdDeviation="5.5"/>
+                </filter>
+              </defs>
+              <rect x=".5" y=".5" width="619" height="333" rx="16" fill="#101923"/>
+              <rect x=".5" y=".5" width="619" height="333" rx="16" fill="url(#artFine)"/>
+              <rect x=".5" y=".5" width="619" height="333" rx="16" fill="url(#artGrid)"/>
+              <rect x=".5" y=".5" width="619" height="333" rx="16" fill="url(#artWarm)"/>
+
+              <!-- ruler -->
+              <text x="32" y="38" class="art-small" fill="#88a3b4">t / µs</text>
+              <g stroke="#8fb0c2" stroke-opacity=".28" stroke-width="1">
+                <path d="M32 50H588"/>
+                <path d="M70 50V57M112 50V57M154 50V57M196 50V57M238 50V57M280 50V57M322 50V57M364 50V57M406 50V57M448 50V57M518 50V57M586 50V57"/>
+              </g>
+              <g class="art-tick" fill="#88a3b4" text-anchor="middle">
+                <text x="70" y="45">0</text><text x="154" y="45">1</text><text x="238" y="45">2</text><text x="322" y="45">3</text><text x="406" y="45">4</text><text x="490" y="45">5</text>
+              </g>
+
+              <!-- bit windows -->
+              <rect x="238" y="74" width="42" height="162" fill="#62ead7" fill-opacity=".09"/>
+              <g stroke="#b9cfda" stroke-opacity=".16" stroke-dasharray="3 5">
+                <path d="M70 76V228M112 76V228M154 76V228M196 76V228M238 76V228M280 76V228M322 76V228M364 76V228M406 76V228M448 76V228M518 76V228"/>
+              </g>
+              <g stroke="#9cb4c4" stroke-opacity=".2">
+                <path d="M32 120H588"/><path d="M32 204H588"/>
+              </g>
+              <g class="art-axis" fill="#6f8b9e">
+                <text x="34" y="116">HIGH · 1</text>
+                <text x="34" y="224">LOW · 0</text>
+              </g>
+
+              <!-- protocol cells -->
+              <g class="art-cells">
+                <rect x="72" y="242" width="38" height="29" rx="5" fill="#ff8b73" fill-opacity=".16" stroke="#ff8b73" stroke-opacity=".55"/>
+                <text x="91" y="261" text-anchor="middle" fill="#ffb09f">S</text>
+                <g fill="#62ead7" fill-opacity=".085" stroke="#62ead7" stroke-opacity=".36">
+                  <rect x="113" y="242" width="40" height="29" rx="5"/><rect x="155" y="242" width="40" height="29" rx="5"/><rect x="197" y="242" width="40" height="29" rx="5"/><rect x="281" y="242" width="40" height="29" rx="5"/><rect x="323" y="242" width="40" height="29" rx="5"/><rect x="407" y="242" width="40" height="29" rx="5"/>
+                </g>
+                <rect x="239" y="242" width="40" height="29" rx="5" fill="#ffd44f" fill-opacity=".2" stroke="#ffd44f" stroke-opacity=".9"/>
+                <rect x="365" y="242" width="40" height="29" rx="5" fill="#62ead7" fill-opacity=".14" stroke="#62ead7" stroke-opacity=".55"/>
+                <rect x="449" y="242" width="68" height="29" rx="5" fill="#9fe2a0" fill-opacity=".1" stroke="#9fe2a0" stroke-opacity=".55"/>
+                <g class="art-bit" text-anchor="middle">
+                  <text x="133" y="261" fill="#9cd8d0">D0</text><text x="175" y="261" fill="#9cd8d0">D1</text><text x="217" y="261" fill="#9cd8d0">D2</text>
+                  <text x="259" y="261" fill="#ffe48d" font-weight="700">D3</text><text x="301" y="261" fill="#9cd8d0">D4</text><text x="343" y="261" fill="#9cd8d0">D5</text><text x="385" y="261" fill="#9cd8d0">D6</text><text x="427" y="261" fill="#9cd8d0">D7</text>
+                  <text x="483" y="261" fill="#b7e3b2">STOP</text>
+                </g>
+              </g>
+
+              <!-- glow + trace -->
+              <path d="M34 120H70V204H238V120H280V204H364V120H406V204H448V120H586" fill="none" stroke="#62ead7" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity=".34" filter="url(#artGlow)"/>
+              <path d="M34 120H70V204H238V120H280V204H364V120H406V204H448V120H586" fill="none" stroke="#72f1df" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+
+              <!-- probe -->
+              <path d="M259 78V300" stroke="#ffd44f" stroke-width="1.3" stroke-dasharray="4 5" opacity=".9"/>
+              <circle cx="259" cy="120" r="9" fill="#ffd44f" fill-opacity=".14" stroke="#ffd44f" stroke-width="2"/>
+              <circle cx="259" cy="120" r="3.2" fill="#ffd44f"/>
+              <g>
+                <rect x="278" y="81" width="164" height="37" rx="8" fill="#1a2b3a" stroke="#ffd44f" stroke-opacity=".42"/>
+                <text x="291" y="97" class="art-small" fill="#ffd44f">PROBE · D3</text>
+                <text x="291" y="111" fill="#eaf1f5" font-family="Consolas, monospace" font-size="12.5">t = 24.6 µs  ·  value = 1</text>
+              </g>
+
+              <!-- mini legend -->
+              <g font-family="Consolas, monospace" font-size="10.5" fill="#88a3b4">
+                <circle cx="36" cy="306" r="3.5" fill="#62ead7"/><text x="46" y="310">信号</text>
+                <circle cx="98" cy="306" r="3.5" fill="#ffd44f"/><text x="108" y="310">采样点</text>
+                <circle cx="174" cy="306" r="3.5" fill="#ff8b73"/><text x="184" y="310">起始位</text>
+                <text x="250" y="310" fill="#a8bdcb">1 START + 8 DATA + 1 STOP</text>
+              </g>
+            </svg>
+            <div class="pass-stamp" aria-hidden="true"><span>VERIFIED</span><strong>PASS</strong><small>PP · 8N1</small></div>
+          </div>
+          <figcaption class="board-foot"><span>FIG. 01 — 一段被逐位解释的帧</span><span>HOVER · ZOOM · PROVE</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="shell proof-strip" aria-label="项目规模">
+        <div class="proof-cell"><span class="proof-num">02</span><div><strong>UART / SPI 协议</strong><small>异步帧 · 同步总线 · 一套采样方法</small></div></div>
+        <div class="proof-cell"><span class="proof-num">19</span><div><strong>组时序断言</strong><small>每组带预期、实测与采样时刻</small></div></div>
+        <div class="proof-cell"><span class="proof-num">1,800</span><div><strong>组性质样本</strong><small>真实编码往返 · 不是贴图</small></div></div>
+        <div class="proof-cell"><span class="proof-num">00</span><div><strong>外部网络请求</strong><small>离线可复现 · 报告可下载</small></div></div>
+      </div>
+    </section>
+
+    <section class="section bench" id="bench" aria-labelledby="benchTitle">
+      <div class="shell">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-no">01</span><span>THE BENCH · 实验台</span></div>
+          <div class="section-title-row">
+            <h2 id="benchTitle">证据台</h2>
+            <p>一边写实验单，一边看示波台。改动<strong>协议、载荷或故障注入</strong>，激励、波形与断言会沿同一条真实引擎链路重算。</p>
+          </div>
+        </header>
+
+        <div class="bench-grid">
+          <form class="sheet" id="benchForm" novalidate aria-label="实验单">
+            <div class="sheet-head">
+              <div><span class="micro-label">STIMULUS SHEET</span><h3>实验单</h3></div>
+              <span class="autorun"><i></i>AUTO-RUN</span>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="protocolLabel">协议 <small>PROTOCOL</small></span>
+              <div class="protocol-tabs" role="group" aria-labelledby="protocolLabel">
+                <button type="button" class="proto-tab is-active" data-protocol="uart" aria-pressed="true">
+                  <span class="proto-glyph" aria-hidden="true">U</span>
+                  <span><strong>UART</strong><small>异步串行 · 起始对齐</small></span>
+                </button>
+                <button type="button" class="proto-tab" data-protocol="spi" aria-pressed="false">
+                  <span class="proto-glyph" aria-hidden="true">S</span>
+                  <span><strong>SPI</strong><small>同步串行 · 时钟采样</small></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="proto-fields" id="uartFields">
+              <div class="field-group">
+                <label class="field-label" for="uartPayload">发送字节 <small>TX · HEX</small></label>
+                <div class="hex-row">
+                  <input class="hex-input" id="uartPayload" name="uartPayload" type="text" value="48 69" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" aria-describedby="uartPayloadHint uartPayloadError">
+                  <span class="ascii-chip" id="uartAscii" title="可打印 ASCII 预览">"Hi"</span>
+                </div>
+                <p class="field-hint" id="uartPayloadHint">1–8 字节，可空格、逗号或连写：48 69 ／ 4869。</p>
+                <p class="field-error" id="uartPayloadError" role="alert" hidden></p>
+              </div>
+
+              <fieldset class="field-group plain-fieldset">
+                <legend class="field-label">波特率 <small>BAUD</small></legend>
+                <div class="seg-row seg-four">
+                  <label class="seg"><input type="radio" name="uartBaud" value="115200" checked><span>115200</span></label>
+                  <label class="seg"><input type="radio" name="uartBaud" value="230400"><span>230400</span></label>
+                  <label class="seg"><input type="radio" name="uartBaud" value="460800"><span>460800</span></label>
+                  <label class="seg"><input type="radio" name="uartBaud" value="921600"><span>921600</span></label>
+                </div>
+              </fieldset>
+
+              <div class="framing-two">
+                <fieldset class="field-group plain-fieldset">
+                  <legend class="field-label">校验位 <small>PARITY</small></legend>
+                  <div class="seg-row seg-three">
+                    <label class="seg"><input type="radio" name="uartParity" value="none" checked><span>N · 无</span></label>
+                    <label class="seg"><input type="radio" name="uartParity" value="even"><span>E · 偶</span></label>
+                    <label class="seg"><input type="radio" name="uartParity" value="odd"><span>O · 奇</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="field-group plain-fieldset">
+                  <legend class="field-label">停止位 <small>STOP</small></legend>
+                  <div class="seg-row seg-two">
+                    <label class="seg"><input type="radio" name="uartStop" value="1" checked><span>1 位</span></label>
+                    <label class="seg"><input type="radio" name="uartStop" value="2"><span>2 位</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="framing-badge"><span>8</span><p><strong>数据位固定为 8 · LSB 先行</strong><small>起始位 1 + 数据 8 + 校验 0/1 + 停止 1/2</small></p></div>
+            </div>
+
+            <div class="proto-fields" id="spiFields" hidden>
+              <div class="field-group">
+                <div class="hex-pair">
+                  <div>
+                    <label class="field-label" for="spiTx">主机输出 <small>TX</small></label>
+                    <input class="hex-input" id="spiTx" name="spiTx" type="text" value="A5 3C" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" aria-describedby="spiError">
+                  </div>
+                  <div>
+                    <label class="field-label" for="spiRx">从机回读 <small>RX</small></label>
+                    <input class="hex-input" id="spiRx" name="spiRx" type="text" value="5A C3" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" aria-describedby="spiError">
+                  </div>
+                </div>
+                <p class="field-hint">全双工等长字节，各 1–8 字节；十六进制，可连写。</p>
+                <p class="field-error" id="spiError" role="alert" hidden></p>
+              </div>
+
+              <fieldset class="field-group plain-fieldset">
+                <legend class="field-label">时钟频率 <small>SCLK</small></legend>
+                <div class="seg-row seg-four">
+                  <label class="seg"><input type="radio" name="spiClock" value="250"><span>250 kHz</span></label>
+                  <label class="seg"><input type="radio" name="spiClock" value="500"><span>500 kHz</span></label>
+                  <label class="seg"><input type="radio" name="spiClock" value="1000" checked><span>1 MHz</span></label>
+                  <label class="seg"><input type="radio" name="spiClock" value="2000"><span>2 MHz</span></label>
+                </div>
+              </fieldset>
+
+              <div class="framing-two">
+                <fieldset class="field-group plain-fieldset">
+                  <legend class="field-label">模式 <small>MODE</small></legend>
+                  <div class="seg-row seg-four">
+                    <label class="seg"><input type="radio" name="spiMode" value="0" checked><span>0</span></label>
+                    <label class="seg"><input type="radio" name="spiMode" value="1"><span>1</span></label>
+                    <label class="seg"><input type="radio" name="spiMode" value="2"><span>2</span></label>
+                    <label class="seg"><input type="radio" name="spiMode" value="3"><span>3</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="field-group plain-fieldset">
+                  <legend class="field-label">位序 <small>ORDER</small></legend>
+                  <div class="seg-row seg-two">
+                    <label class="seg"><input type="radio" name="spiOrder" value="msb" checked><span>MSB</span></label>
+                    <label class="seg"><input type="radio" name="spiOrder" value="lsb"><span>LSB</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <p class="mode-note" id="spiModeHint">Mode 0 · CPOL=0 · CPHA=0 · 空闲时钟为低，前沿采样。</p>
+            </div>
+
+            <div class="field-group fault-group">
+              <label class="field-label" for="faultSelect">故障注入 <small>FAULT INJECTION</small></label>
+              <div class="select-wrap">
+                <select id="faultSelect" name="fault"></select>
+                <span class="select-arrow" aria-hidden="true">▾</span>
+              </div>
+              <p class="field-hint" id="faultHint">无注入：编码器输出干净的激励波形。</p>
+            </div>
+
+            <div class="sheet-foot">
+              <p class="run-status" id="runStatus" role="status" aria-live="polite"><i></i><span>准备运行</span></p>
+              <button type="submit" class="btn-run" id="runBtn"><span>重新验收</span><span class="run-arrow" aria-hidden="true">↻</span></button>
+            </div>
+          </form>
+
+          <div class="scope-wrap">
+            <div class="scope" id="scope" data-protocol="uart">
+              <div class="scope-head">
+                <div class="scope-brand"><span class="scope-led" aria-hidden="true"></span><span>PULSE SCOPE</span><span class="scope-model">PP–01</span></div>
+                <div class="scope-chips" id="scopeChips" aria-label="通道列表"></div>
+              </div>
+              <div class="scope-titlebar">
+                <div><span class="scope-proto" id="scopeProtocol">UART</span><span class="scope-config" id="scopeConfig">8N1 · 115200 baud</span></div>
+                <span class="scope-duration" id="scopeDuration">DURATION · 130.2 µs</span>
+              </div>
+              <div class="canvas-shell">
+                <canvas id="waveCanvas" tabindex="0" role="img" aria-label="UART 波形"></canvas>
+              </div>
+              <div class="scope-readout">
+                <div class="cursor-line">
+                  <span class="readout-tag"><i></i>CURSOR</span>
+                  <strong id="cursorTime">t = 0.00 µs</strong>
+                  <span class="readout-sep" aria-hidden="true"></span>
+                  <span class="cursor-values" id="cursorValues">TX = 1</span>
+                </div>
+                <div class="scope-note" id="scopeNote">等待采样</div>
+              </div>
+              <div class="scope-controls">
+                <div class="tool-group" aria-label="时间轴工具">
+                  <button type="button" class="tool-btn tool-square" id="zoomOut" aria-label="缩小时间轴" title="缩小（−）">−</button>
+                  <button type="button" class="tool-btn tool-square" id="zoomIn" aria-label="放大时间轴" title="放大（＋）">＋</button>
+                  <button type="button" class="tool-btn tool-text" id="zoomFit" title="回到全帧">适配全帧</button>
+                  <span class="view-range" id="viewRange">窗口 0–0 µs</span>
+                </div>
+                <div class="tool-group" aria-label="导出与扫描">
+                  <button type="button" class="tool-btn tool-text" id="scanBtn" aria-pressed="false"><span class="scan-icon" aria-hidden="true">▶</span><span id="scanLabel">扫描波形</span></button>
+                  <button type="button" class="tool-btn tool-text" id="exportVcd" title="下载标准 Value Change Dump 波形">导出 .vcd</button>
+                  <button type="button" class="tool-btn tool-text tool-strong" id="exportReport" title="下载当前波形的断言与证据 JSON">下载报告</button>
+                </div>
+              </div>
+              <p class="sr-only" id="exportAnnounce" role="status" aria-live="polite"></p>
+            </div>
+            <p class="scope-caption"><span>操作提示</span>在波形上移动指针读出电平；方向键移动游标，滚轮或 ＋/− 缩放，按住拖动平移。选中任意断言，会在波形上钉住它的采样点。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section assert" id="assert" aria-labelledby="assertTitle">
+      <div class="shell">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-no">02</span><span>THE ASSERTION DESK · 验收台</span></div>
+          <div class="section-title-row">
+            <h2 id="assertTitle">验收台</h2>
+            <p>测试不是一句“应该没问题”。每条断言都写出<strong>预期、实测和采样时刻</strong>，再把失败钉回波形的具体位置。</p>
+          </div>
+        </header>
+
+        <div class="verdict-card" id="verdictCard" data-state="pass">
+          <div class="verdict-main">
+            <div class="verdict-icon" id="verdictIcon" aria-hidden="true">✓</div>
+            <div>
+              <span class="micro-label">VERDICT · 当前波形</span>
+              <h3 id="verdictTitle">全部通过</h3>
+              <p id="verdictMessage">加载中…</p>
+            </div>
+          </div>
+          <div class="verdict-stats">
+            <div class="stat-cell"><span>ASSERTIONS</span><strong id="statChecks">—</strong><small>通过 / 总数</small></div>
+            <div class="stat-cell"><span>GROUPS</span><strong id="statGroups">—</strong><small>断言组</small></div>
+            <div class="stat-cell"><span>ENGINE RUN</span><strong id="statTime">—</strong><small>本次真实耗时</small></div>
+          </div>
+        </div>
+
+        <div class="assert-grid">
+          <div class="test-list-card">
+            <div class="test-list-head"><span>ASSERTION GROUPS</span><span id="testCountLabel">—</span></div>
+            <div class="test-list" id="testList" role="list" aria-label="断言组列表"></div>
+          </div>
+
+          <article class="test-detail" id="testDetail" data-state="pass" aria-labelledby="detailTitle">
+            <div class="detail-head">
+              <div><span class="micro-label" id="detailEyebrow">TEST DETAIL</span><h3 id="detailTitle">加载中…</h3></div>
+              <span class="detail-badge" id="detailBadge">PASS</span>
+            </div>
+            <p class="detail-desc" id="detailDescription"></p>
+            <div class="detail-focus">
+              <div><span>EXPECTED · 预期</span><strong id="detailExpected">—</strong></div>
+              <div><span>OBSERVED · 实测</span><strong id="detailObserved">—</strong></div>
+              <div><span>PROBE · 采样时刻</span><strong id="detailAt">—</strong></div>
+            </div>
+            <div class="detail-checks-head"><span>检查明细</span><span id="detailCheckSummary">—</span></div>
+            <div class="detail-checks" id="detailChecks"></div>
+            <div class="detail-foot">
+              <span id="detailLocateNote">—</span>
+              <button type="button" class="locate-btn" id="locateTest">在波形上定位 <span aria-hidden="true">↑</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fusion" id="fusion" aria-labelledby="fusionTitle">
+      <div class="shell">
+        <header class="section-head section-head-dark">
+          <div class="section-kicker"><span class="section-no">03</span><span>THE FUSION MAP · 融合图谱</span></div>
+          <div class="section-title-row">
+            <h2 id="fusionTitle">把三种方法，<br>焊成一条证据链。</h2>
+            <p>这不是把几个库装进一个页面。我们从 GitHub 上的硬件工具、测试框架与前端图表里各取一种工程方法，重新实现成一个可操作的闭环：<strong>给激励 → 看真实波形 → 接受可定位的断言 → 注入故障再验一次。</strong></p>
+          </div>
+        </header>
+
+        <div class="fusion-grid">
+          <article class="fusion-card fusion-h">
+            <div class="fusion-card-top"><span>H / 01</span><span class="fusion-pill">硬件语义</span></div>
+            <div class="fusion-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 48"><path d="M3 28h13V13h15v22h14V17h16"/><circle cx="16" cy="13" r="3"/><circle cx="45" cy="17" r="3"/></svg>
+            </div>
+            <h3>让每一位<br>都有物理意义</h3>
+            <p class="fusion-body">数字波形不是装饰线。起止位宽度、采样沿、空闲极性、片选边界都由真实编码器和解码器产生；同一组边沿既用于画图，也用于导出标准 VCD。</p>
+            <div class="fusion-sources">
+              <span>研究来源 · GITHUB</span>
+              <a href="https://github.com/tilk/digitaljs" target="_blank" rel="noopener"><strong>tilk/digitaljs</strong><small>数字电路仿真 · BSD-2-Clause</small></a>
+              <a href="https://github.com/lvandeve/logicemu" target="_blank" rel="noopener"><strong>lvandeve/logicemu</strong><small>浏览器逻辑仿真 · MIT</small></a>
+            </div>
+            <p class="fusion-result"><span>融合结果</span>UART / SPI 激励器 · 位中点与时钟沿采样 · VCD 导出</p>
+          </article>
+
+          <article class="fusion-card fusion-t">
+            <div class="fusion-card-top"><span>T / 02</span><span class="fusion-pill">测试方法</span></div>
+            <div class="fusion-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 48"><circle cx="24" cy="24" r="14"/><path d="M15 24l6 6 11-13"/><path d="M45 10v12M39 16h12M49 30v8M45 34h8"/></svg>
+            </div>
+            <h3>让失败<br>回到具体一拍</h3>
+            <p class="fusion-body">断言不是装饰性的满分：每组测试都带检查明细、预期、实测与探针时间；故障注入只改激励、不改期望，所以你会看到哪组红、为什么红。全字节扫描则像性质测试一样追问“所有输入都可逆吗”。</p>
+            <div class="fusion-sources">
+              <span>研究来源 · GITHUB</span>
+              <a href="https://github.com/dubzzz/fast-check" target="_blank" rel="noopener"><strong>dubzzz/fast-check</strong><small>性质测试 · MIT</small></a>
+              <a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener"><strong>microsoft/playwright</strong><small>可追溯测试 · Apache-2.0</small></a>
+              <a href="https://github.com/stryker-mutator/stryker-js" target="_blank" rel="noopener"><strong>stryker-mutator/stryker-js</strong><small>变异测试 · Apache-2.0</small></a>
+            </div>
+            <p class="fusion-result"><span>融合结果</span>19 组断言 · 1,800 组性质样本 · 4 类真实故障注入</p>
+          </article>
+
+          <article class="fusion-card fusion-f">
+            <div class="fusion-card-top"><span>F / 03</span><span class="fusion-pill">前端仪表</span></div>
+            <div class="fusion-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 48"><rect x="4" y="7" width="56" height="34" rx="5"/><path d="M9 29h10V18h11v17h10V23h15"/><path d="M32 7v34" stroke-dasharray="3 4"/></svg>
+            </div>
+            <h3>让时序<br>可以上手读</h3>
+            <p class="fusion-body">吸收时序图层级化的表达与高性能 Canvas 图表的交互：协议格、通道泳道、采样探针与游标共用一个时间轴。可缩放、平移、键盘定位、动画扫描，手机上也保持清晰。</p>
+            <div class="fusion-sources">
+              <span>研究来源 · GITHUB</span>
+              <a href="https://github.com/wavedrom/wavedrom" target="_blank" rel="noopener"><strong>wavedrom/wavedrom</strong><small>数字时序图 · MIT</small></a>
+              <a href="https://github.com/leeoniya/uPlot" target="_blank" rel="noopener"><strong>leeoniya/uPlot</strong><small>Canvas 时序交互 · MIT</small></a>
+            </div>
+            <p class="fusion-result"><span>融合结果</span>零依赖 Canvas 示波台 · 游标读数 · 缩放平移 · 扫描</p>
+          </article>
+        </div>
+
+        <div class="fusion-boundary">
+          <span class="boundary-badge">原创边界</span>
+          <p>以上仓库仅作为设计研究与机制参照，不复制其源码、素材或界面。PULSEPROOF 的引擎、判据、波形绘制、文案与视觉均为本项目的原创实现，完整对照见仓库的 <a href="https://github.com/passlife02/pulseproof/blob/main/FUSION.md" target="_blank" rel="noopener">FUSION.md</a>。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand"><span class="brand-mark brand-mark-small" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M7 24h7v-9h11v9h10"/></svg></span><div><strong>PULSEPROOF / 脉证</strong><p>把每一拍，验到明白。</p></div></div>
+      <div class="footer-right">
+        <p>原创实现 · MIT License · 无外部依赖</p>
+        <p><a href="https://github.com/passlife02/pulseproof" target="_blank" rel="noopener">passlife02/pulseproof</a><span>·</span><a href="https://github.com/passlife02/pulseproof/blob/main/FUSION.md" target="_blank" rel="noopener">融合笔记</a><span>·</span><a href="#top">回到顶部 ↑</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><div class="noscript">PULSEPROOF 的波形、测试与交互需要启用 JavaScript。所有计算都在本机浏览器完成，不向外部发送数据。</div></noscript>
+  <script>/*__ENGINE__*/</script>
+  <script>/*__APP__*/</script>
+</body>
+</html>
